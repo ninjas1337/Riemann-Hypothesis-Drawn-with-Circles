@@ -40,11 +40,15 @@ canvas{display:block;width:100%;aspect-ratio:1.35/1;border-radius:6px;background
 input[type=number]{font:inherit;font-size:1rem;width:6em;border:1px solid var(--grid);background:var(--deep);color:var(--ink);border-radius:6px;padding:4px 8px}
 input[type=range]{accent-color:var(--brass);width:min(150px,100%)}
 button{font:inherit;font-size:.86rem;border:1px solid var(--grid);background:var(--deep);color:var(--ink);border-radius:6px;padding:5px 10px;cursor:pointer}
+button:disabled{opacity:.45;cursor:default}
 button.on{background:var(--brass);border-color:var(--brass);color:var(--deep);font-weight:700}
 button:focus-visible,input:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
 .big{font-family:var(--font-display);font-size:1.5rem}
 .read{font-family:var(--font-mono);font-size:.86rem;color:var(--muted);white-space:pre-wrap}
 .callout{border-left:4px solid var(--hot);background:var(--bp);padding:12px 16px;border-radius:0 8px 8px 0;max-width:70ch}
+.gcan{aspect-ratio:auto;height:160px}
+.ccan{aspect-ratio:2.6/1}
+@media (max-width:560px){.ccan{aspect-ratio:1.6/1}}
 footer{border-top:1px solid var(--grid);padding-top:16px;font-size:.85rem;color:var(--muted);display:grid;gap:8px}
 footer ol{margin:0;padding-left:20px;display:grid;gap:4px}
 a{color:var(--line)}
@@ -92,6 +96,23 @@ a{color:var(--line)}
 </section>
 
 <section>
+  <h2>Two prime lines</h2>
+  <p>Now take an even line, longer than 2, and make just one cut, so you get two lines. Can you always choose the cut so that both lines are prime lines? 10 works: 3 + 7, and also 5 + 5. The panel cuts off a prime line from the left (2, 3, 5, 7, … up to half the line) and checks whether the rest is a prime line too.</p>
+  <div class="sheet">
+    <canvas id="cvG" class="gcan" role="img" aria-label="A line of unitbricks cut into two pieces; both pieces light up in colour when both are prime lines, and every split found is listed below"></canvas>
+    <div class="row">
+      <button id="gPlay" class="on" type="button">Try splitting</button>
+      <button id="gNext" type="button">Next split</button>
+    </div>
+    <p class="read" id="readG"></p>
+    <canvas id="cvComet" class="ccan" role="img" aria-label="Goldbach's comet: for every even number from 4 to 2000, a dot whose height is the number of ways to split it into two prime lines; the current number is ringed"></canvas>
+  </div>
+  <p>This is Goldbach's question, from letters between Christian Goldbach and Leonhard Euler in 1742 [3]. Nobody has proved it. Computers have checked every even number up to 4 000 000 000 000 000 000 (4 × 10¹⁸) and always found a split [4]. The closest proofs are that every large enough even number is a prime plus a number with at most two prime factors (Chen, 1973) [5], and that every odd number above 5 is a sum of three primes (Helfgott, 2013) [6].</p>
+  <p>The picture under the panel is called Goldbach's comet. Each dot is one even number, and its height is the number of ways it splits into two prime lines. The longer the line, the more ways there are, so the dots spread upward like a comet's tail. The yellow dots, numbers that 3 goes into, sit higher: they have more ways, just as Hardy and Littlewood predicted in 1923 [7].</p>
+  <div class="callout"><p>Primes are defined by cutting a line into equal pieces, which is multiplication. Goldbach asks how they behave when two lines are laid end to end, which is addition. Mixing the two is what makes the question so easy to ask and so hard to prove.</p></div>
+</section>
+
+<section>
   <h2>How the building works</h2>
   <p>Write the number as a product of primes, smallest first: 12 = 2 · 2 · 3. Start with a line of 2 unitbricks. Copy it 2 times side by side: a 2×2 plate. Stack 3 of those plates: a 2×2×3 block of twelve unitbricks. Each prime factor is one copying step, in its own direction.</p>
   <p>After three steps every direction is used, so a fourth factor copies the whole block side by side with a small gap, like a module repeated in a building set; a fifth repeats that row of modules, and so on. The number of copying steps is the number of prime factors counted with repetition, the number of directions the number can unfold into.</p>
@@ -104,6 +125,11 @@ a{color:var(--line)}
   <ol>
     <li>Euclid, <i>Elements</i>, Book VII, Props. 30–32, and Book IX, Prop. 14.</li>
     <li>C. F. Gauss, <i>Disquisitiones Arithmeticae</i>, 1801, art. 16 (uniqueness of prime factorisation).</li>
+    <li>Letters of C. Goldbach to L. Euler, 7 June 1742, and Euler's reply, 30 June 1742; in P.-H. Fuss (ed.), <i>Correspondance mathématique et physique de quelques célèbres géomètres du XVIIIème siècle</i>, vol. 1, St Petersburg, 1843.</li>
+    <li>T. Oliveira e Silva, S. Herzog, S. Pardi, "Empirical verification of the even Goldbach conjecture and computation of prime gaps up to 4·10¹⁸", <i>Mathematics of Computation</i> 83 (2014), 2033–2060.</li>
+    <li>J. R. Chen, "On the representation of a larger even integer as the sum of a prime and the product of at most two primes", <i>Scientia Sinica</i> 16 (1973), 157–176.</li>
+    <li>H. A. Helfgott, "The ternary Goldbach problem", <a href="https://arxiv.org/abs/1501.05438">arXiv:1501.05438</a> (2015).</li>
+    <li>G. H. Hardy, J. E. Littlewood, "Some problems of 'Partitio numerorum'; III: On the expression of a number as a sum of primes", <i>Acta Mathematica</i> 44 (1923), 1–70.</li>
   </ol>
 </footer>
 </main>
@@ -260,8 +286,73 @@ function drawCut(){
   const works=cutWorks.length?("Cuts that work so far: "+cutWorks.map(v=>v+"s").join(", ")):"No cut has worked so far.";
   $("readL").textContent=(msg?msg+"\n":"")+(cutDone&&cutWorks.length===0?"Every try left something over. "+N+" can only lie in one single line.":works);
 }
-function setN(v){ N=Math.max(2,Math.min(1000,Math.round(v)||2)); $("n").value=N; F=factor(N); buildLayout(); stepK=0; copyT=1; showAll=false; acc=0; playing=!reduce; $("play").classList.toggle("on",playing); $("play").textContent=playing?"Pause":"Assemble"; if(F.length===1){ showAll=true; } draw(); cutReset(); }
+/* ---------- two prime lines (Goldbach) ---------- */
+const CMAX=2000, SIEVE=(()=>{ const a=new Uint8Array(CMAX+1).fill(1); a[0]=a[1]=0; for(let p=2;p*p<=CMAX;p++) if(a[p]) for(let m=p*p;m<=CMAX;m+=p) a[m]=0; return a; })();
+const prime=n=>n<=CMAX?SIEVE[n]===1:isPrime(n);
+const COMET=[]; for(let n=4;n<=CMAX;n+=2){ let c=0; for(let p=2;p<=n/2;p++) if(prime(p)&&prime(n-p)) c++; COMET.push([n,c]); }
+let gAll=[], gPr=[], gI=0, gPlaying=!reduce, gAcc=0, gDone=false, gWays=[];
+function gBtn(){ $("gPlay").textContent=gDone?"Try again":(gPlaying?"Pause":"Try splitting"); $("gPlay").classList.toggle("on",gPlaying); }
+function goldReset(){ gPr=[]; for(let p=2;p<=N/2;p++) if(prime(p)) gPr.push(p); gAll=gPr.filter(p=>prime(N-p)); gI=0; gAcc=0; gWays=[];
+  gDone=gPr.length===0||N>120; if(N>120) gWays=gPr.filter(p=>prime(N-p)); else if(gPr.length&&prime(N-gPr[0])) gWays.push(gPr[0]);
+  gPlaying=!reduce&&!gDone; gBtn(); $("gPlay").disabled=$("gNext").disabled=(N>120||gPr.length===0); drawGold(); drawComet(); }
+function goldStep(){ if(gDone) return; if(gI+1>=gPr.length){ gDone=true; gPlaying=false; } else { gI++; if(prime(N-gPr[gI])) gWays.push(gPr[gI]); } gBtn(); drawGold(); }
+function drawGold(){
+  const cv=$("cvG"), cw=cv.clientWidth||600; let hc; // canvas height follows the number of splits, so it never has a big empty area
+  if(gPr.length===0||N>120) hc=Math.max(110,cw/5); else { const gC=Math.max(4,Math.min(12,(cw-28)*0.03)), uC=Math.min(26,(cw-28-gC)/N); hc=24+uC+36+Math.max(1,gAll.length)*14+10; }
+  cv.style.height=Math.round(hc)+"px";
+  const {g,w:W,h:H,d}=fit(cv), pad=14*d;
+  const say=(t,y,col,size)=>{ let f=size*d; g.font="bold "+f+"px "+MONO; while(g.measureText(t).width>W-2*pad&&f>9*d){ f-=1*d; g.font="bold "+f+"px "+MONO; } g.fillStyle=col; g.textAlign="center"; g.fillText(t,W/2,y); g.textAlign="left"; };
+  const odd=N%2===1, note=odd?"\n"+N+" is odd. Goldbach's question is about even lines; an odd line can only split into two prime lines as 2 + "+(N-2)+".":"";
+  const list=gWays.map(p=>p+" + "+(N-p));
+  if(gPr.length===0){ say(N+" is too short: the shortest prime line is 2.",H/2,"#9fb3c8",15); $("readG").textContent="A line needs at least 4 unitbricks to split into two prime lines: 4 = 2 + 2."; return; }
+  if(N>120){
+    say(N+" is too long to draw here.",H*0.36,"#9fb3c8",15);
+    say(gWays.length?N+" splits into two prime lines in "+gWays.length+" way"+(gWays.length===1?"":"s")+" ✓":N+" can't be split into two prime lines ✗",H*0.6,gWays.length?"#a7e3a1":"#f08a2b",17);
+    $("readG").textContent=(gWays.length?N+" = "+list.join(" = ")+" ("+gWays.length+" ways)":"No split works.")+note; return; }
+  const p=gDone?null:gPr[gI], q=p?N-p:0;
+  const gap=p?Math.max(4*d,Math.min(12*d,(W-2*pad)*0.03)):0, u=Math.min(26*d,(W-2*pad-gap)/N), y0=24*d, x0=(W-(N*u+gap))/2;
+  for(let i=0;i<N;i++){
+    const right=p&&i>=p, x=x0+i*u+(right?gap:0);
+    let col=NEUTRAL; if(p) col=right?(prime(q)?pcol(q):NEUTRAL):pcol(p);
+    g.fillStyle=col; g.fillRect(x,y0,u-1*d,u-1*d);
+    if(u>9*d){ g.fillStyle="rgba(255,255,255,0.35)"; g.beginPath(); g.arc(x+u/2,y0+u/2,u*0.26,0,2*Math.PI); g.fill(); }
+  }
+  if(p&&!prime(q)){ g.strokeStyle="#d6382c"; g.lineWidth=2*d; g.strokeRect(x0+p*u+gap-1*d,y0-1*d,q*u+1*d,u+1*d); }
+  if(p){ g.font="bold "+(12*d)+"px "+MONO; g.textAlign="center"; g.fillStyle="#e8eef5"; g.fillText(String(p),x0+p*u/2,y0-7*d); g.fillText(String(q),x0+p*u+gap+q*u/2,y0-7*d); g.textAlign="left"; }
+  let yMsg=y0+u+24*d;
+  if(p){ const ok=prime(q); say(ok?p+" + "+q+": both are prime lines ✓":p+" + "+q+": "+q+" is not a prime ("+factor(q).join(" × ")+") ✗",yMsg,ok?"#a7e3a1":"#d6382c",15); }
+  else say(gWays.length?N+" splits into two prime lines in "+gWays.length+" way"+(gWays.length===1?"":"s")+" ✓":N+" can't be split into two prime lines ✗",yMsg,gWays.length?"#a7e3a1":"#f08a2b",16);
+  // splits found so far, one thin line each
+  const top=yMsg+12*d, avail=H-top-6*d, lw=(W-2*pad)*0.72, v=lw/N;
+  let r=Math.min(14*d,avail/Math.max(1,gWays.length)), show=gWays.length;
+  if(r<5*d){ r=5*d; show=Math.max(0,Math.floor(avail/r)-1); }
+  g.font=(Math.min(12*d,Math.max(8*d,r*0.9)))+"px "+MONO;
+  for(let k=0;k<show;k++){ const a=gWays[k], b=N-a, y=top+k*r, h=Math.max(2*d,r-2*d), gp=Math.max(2*d,v*0.6);
+    g.fillStyle=pcol(a); g.fillRect(pad,y,a*v,h); g.fillStyle=pcol(b); g.fillRect(pad+a*v+gp,y,b*v,h);
+    if(v>3*d){ g.fillStyle="rgba(10,29,51,0.55)"; for(let i=1;i<N;i++){ if(i===a) continue; const x=pad+i*v+(i>a?gp:0); g.fillRect(x-0.5*d,y,1*d,h); } }
+    g.fillStyle="#e8eef5"; g.fillText(a+" + "+b,pad+lw+gp+10*d,y+h*0.85); }
+  if(show<gWays.length){ g.fillStyle="#9fb3c8"; g.fillText("+ "+(gWays.length-show)+" more",pad,top+show*r+r*0.85); }
+  const sofar=gWays.length?"Splits found so far: "+list.join(", "):"No split found so far.";
+  $("readG").textContent=gDone?(gWays.length?N+" = "+list.join(" = ")+" ("+gWays.length+" way"+(gWays.length===1?"":"s")+")":"Every cut left a part that is not a prime line.")+note:sofar+note;
+}
+function drawComet(){
+  const {g,w:W,h:H,d}=fit($("cvComet")); const L=36*d, R=12*d, T=14*d, B=24*d;
+  let ymax=0; COMET.forEach(c=>{ if(c[1]>ymax) ymax=c[1]; }); ymax=Math.ceil(ymax/10)*10;
+  const X=n=>L+(n/CMAX)*(W-L-R), Y=c=>H-B-(c/ymax)*(H-T-B);
+  g.strokeStyle="#1f4268"; g.lineWidth=1*d; g.font=(10*d)+"px "+MONO; g.fillStyle="#9fb3c8";
+  for(let n=0;n<=CMAX;n+=500){ g.beginPath(); g.moveTo(X(n),T); g.lineTo(X(n),H-B); g.stroke(); g.textAlign="center"; g.fillText(String(n),X(n),H-B+14*d); }
+  for(let c=0;c<=ymax;c+=Math.max(10,ymax/4)){ g.beginPath(); g.moveTo(L,Y(c)); g.lineTo(W-R,Y(c)); g.stroke(); g.textAlign="right"; g.fillText(String(Math.round(c)),L-5*d,Y(c)+3*d); }
+  g.textAlign="left";
+  const rad=Math.max(1.2*d,Math.min(2*d,W/700));
+  COMET.forEach(([n,c])=>{ g.fillStyle=n%3===0?"rgba(242,201,76,0.85)":"rgba(127,196,232,0.75)"; g.beginPath(); g.arc(X(n),Y(c),rad,0,2*Math.PI); g.fill(); });
+  g.font=(11*d)+"px "+MONO; g.fillStyle="#9fb3c8"; g.fillText("height = ways to split n into two primes",L+8*d,T+10*d);
+  g.fillStyle="#f2c94c"; g.fillText("● 3 goes into n",L+8*d,T+24*d); g.fillStyle="#7fc4e8"; g.fillText("● other even n",L+8*d,T+38*d);
+  if(N%2===0&&N>=4&&N<=CMAX){ const c=COMET[(N-4)/2][1]; g.strokeStyle="#f08a4b"; g.lineWidth=2*d; g.beginPath(); g.arc(X(N),Y(c),6*d,0,2*Math.PI); g.stroke();
+    const t=N+": "+c+" way"+(c===1?"":"s"); g.font="bold "+(12*d)+"px "+MONO; const tw=g.measureText(t).width; let tx=X(N)+9*d; if(tx+tw>W-R) tx=X(N)-9*d-tw; let ty=Y(c)-14*d; if(ty<T+48*d) ty=Y(c)+20*d; g.fillStyle="rgba(10,29,51,0.88)"; g.fillRect(tx-4*d,ty-12*d,tw+8*d,16*d); g.fillStyle="#f08a4b"; g.fillText(t,tx,ty); }
+}
+function setN(v){ N=Math.max(2,Math.min(1000,Math.round(v)||2)); $("n").value=N; F=factor(N); buildLayout(); stepK=0; copyT=1; showAll=false; acc=0; playing=!reduce; $("play").classList.toggle("on",playing); $("play").textContent=playing?"Pause":"Assemble"; if(F.length===1){ showAll=true; } draw(); cutReset(); goldReset(); }
 function tick(){
+  if(gPlaying&&!gDone){ gAcc+=(+$("speed").value)/240; if(gAcc>=1){ gAcc=0; goldStep(); } }
   if(cutPlaying&&!cutDone){ cutAcc+=(+$("speed").value)/240; if(cutAcc>=1){ cutAcc=0; cutStep(); } }
   if(playing&&!showAll){ acc+=(+$("speed").value)/60; if(acc>=1){ acc=0;
       if(copyT<F[stepK]) copyT++; else if(stepK<F.length-1){ stepK++; copyT=1; } else { playing=false; $("play").textContent="Assemble"; $("play").classList.remove("on"); }
@@ -281,6 +372,9 @@ window.addEventListener("resize",draw);
 $("cutPlay").addEventListener("click",function(){ if(cutDone){ cutReset(); cutPlaying=true; } else cutPlaying=!cutPlaying; this.textContent=cutPlaying?"Pause":"Try cutting"; this.classList.toggle("on",cutPlaying); });
 $("cutNext").addEventListener("click",()=>{ cutPlaying=false; $("cutPlay").textContent="Try cutting"; $("cutPlay").classList.remove("on"); cutStep(); });
 window.addEventListener("resize",drawCut);
+$("gPlay").addEventListener("click",()=>{ if(gDone){ goldReset(); if(gPr.length&&N<=120){ gPlaying=true; gBtn(); } } else { gPlaying=!gPlaying; gBtn(); } });
+$("gNext").addEventListener("click",()=>{ gPlaying=false; gBtn(); goldStep(); });
+window.addEventListener("resize",()=>{ drawGold(); drawComet(); });
 setN(12); requestAnimationFrame(tick);
 })();
 </script>
