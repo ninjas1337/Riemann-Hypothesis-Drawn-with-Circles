@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Primtall med enhetsklosser: et kurs for barn og voksne</title>
+<meta name="description" content="Et kurs for barn og voksne ved kjøkkenbordet, i fire stasjoner: kutt linja, silen, primtallshjulene og to primtallslinjer. Alt dere trenger, er denne siden og en håndfull klosser.">
+<meta property="og:title" content="Primtall med enhetsklosser">
+<meta property="og:description" content="Et kurs for barn og voksne ved kjøkkenbordet, i fire stasjoner. Alt dere trenger, er denne siden og en håndfull klosser.">
+<meta property="og:image" content="https://ninjas1337.github.io/Riemann-Hypothesis-Drawn-with-Circles/preview.png">
+<meta name="author" content="Sanjin Redzic">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* Squared maths paper (ruteark) with the toy brick colours as the only accents. Each station takes the colour of its prime: 2 red, 3 blue, 5 yellow, 7 green. */
+  --paper:#f4f7fa; --rule:#e2e9f0; --ink:#1c2b45; --muted:#56667d; --card:#ffffff; --edge:#c9d5e2;
+  --b2:#d6382c; --b3:#2f6fd0; --b5:#f2c94c; --b7:#2e9a55;
+  --display:"Bricolage Grotesque", "Trebuchet MS", sans-serif;
+  --body:"Atkinson Hyperlegible", system-ui, sans-serif;
+  color-scheme: light;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background-color:var(--paper);background-image:linear-gradient(var(--rule) 1px,transparent 1px),linear-gradient(90deg,var(--rule) 1px,transparent 1px);background-size:24px 24px;color:var(--ink);font-family:var(--body);font-size:18px;line-height:1.6}
+main{max-width:760px;margin:0 auto;padding:28px 18px 64px}
+h1{font-family:var(--display);font-weight:800;font-size:clamp(2.4rem,8vw,4.2rem);line-height:.98;letter-spacing:-.02em;margin:8px 0 18px}
+h2{font-family:var(--display);font-weight:800;font-size:clamp(1.7rem,5vw,2.3rem);line-height:1.05;margin:0}
+h3{font-family:var(--display);font-weight:700;font-size:1.15rem;margin:22px 0 6px}
+p{margin:0 0 12px;max-width:66ch}
+a{color:var(--b3)}
+.lede{font-size:1.15rem;max-width:58ch}
+.hero{margin:20px 0 10px}
+.hero svg{display:block;width:100%;height:auto}
+.adult{background:var(--card);border:2px solid var(--ink);border-radius:16px;padding:16px 18px;margin:24px 0}
+.adult p:last-child{margin-bottom:0}
+.station{margin-top:64px}
+.shead{display:flex;align-items:center;gap:16px;margin-bottom:14px}
+.tile{flex:none;width:64px;height:64px;border-radius:12px;display:grid;place-items:center;font-family:var(--display);font-weight:800;font-size:2rem;color:#fff;position:relative}
+.tile::after{content:"";position:absolute;top:7px;left:50%;width:18px;height:6px;margin-left:-9px;border-radius:3px;background:rgba(255,255,255,.35)}
+.t2{background:var(--b2)}.t3{background:var(--b3)}.t5{background:var(--b5);color:#3a2d00}.t7{background:var(--b7)}
+.table{border-left:6px solid var(--c);padding:4px 0 4px 14px;border-radius:0;margin:6px 0 16px}
+.sheet{background:var(--card);border:1.5px solid var(--edge);border-radius:14px;padding:14px;margin:12px 0 14px}
+canvas{display:block;width:100%;border-radius:8px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}
+button{font:inherit;font-size:1rem;font-weight:700;min-height:44px;padding:8px 16px;border-radius:10px;border:2px solid var(--ink);background:#fff;color:var(--ink);cursor:pointer}
+button.go{background:var(--ink);color:#fff}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--b3);outline-offset:2px}
+input[type=number]{font:inherit;font-weight:700;width:4.2em;min-height:44px;border:2px solid var(--ink);border-radius:10px;padding:4px 8px;text-align:center}
+input[type=range]{flex:1;min-width:140px;accent-color:var(--ink)}
+.read{font-size:1rem;color:var(--muted);margin:10px 0 0;min-height:1.6em}
+.sieve{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px}
+.sieve button{min-height:0;aspect-ratio:1;padding:0;border:1.5px solid var(--edge);border-radius:8px;font-family:var(--display);font-weight:700;font-size:clamp(.78rem,2.6vw,1.05rem);transition:background-color .25s}
+.sieve button.x{text-decoration:line-through;color:var(--muted)}
+.sieve button.one{color:#a3b0c0}
+.wheels{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-around}
+.wheel{text-align:center;width:84px}
+.wheel svg{display:block;width:84px;height:84px}
+.wheel .d{font-family:var(--display);font-weight:800;font-size:1.4rem;line-height:1}
+.wheel .m{font-size:.85rem;color:var(--muted)}
+.big{font-family:var(--display);font-weight:800;font-size:2.6rem;line-height:1}
+.qa{margin:0;padding:0;list-style:none}
+.qa li{margin:0 0 10px}
+details{margin-top:4px}
+summary{cursor:pointer;color:var(--b3);font-weight:700;width:max-content}
+details p{margin:6px 0 0}
+.fact{font-style:italic;color:var(--muted)}
+.end{margin-top:64px;border-top:2px solid var(--ink);padding-top:20px}
+.closing{font-family:var(--display);font-weight:700;font-size:clamp(1.4rem,4.4vw,1.9rem);line-height:1.2;margin:26px 0;max-width:30ch}
+footer{margin-top:40px;font-size:.92rem;color:var(--muted)}
+footer ol{padding-left:22px;margin:8px 0 0}
+footer li{margin-bottom:6px}
+@media (prefers-reduced-motion: reduce){ .sieve button{transition:none} .hb{transition:none !important} }
+</style>
+</head>
+<body>
+<main>
+
+<header>
+  <h1>Primtall med enhetsklosser</h1>
+  <p class="lede">Et lite kurs for barn og voksne ved kjøkkenbordet. Det har fire stasjoner, og hver tar omtrent et kvarter. Dere trenger bare denne siden og en håndfull klosser, knapper eller mynter.</p>
+  <div class="hero">
+    <svg id="hero" viewBox="0 0 640 190" role="img" aria-label="Tolv klosser bretter seg fra en linje til et rektangel på tre ganger fire. Sju klosser blir liggende som en linje.">
+      <g id="h12"></g><g id="h7"></g>
+      <text id="l12" x="194" y="164" text-anchor="middle" font-family="Bricolage Grotesque, sans-serif" font-weight="700" font-size="26" fill="#1c2b45" opacity="0">12 = 3 × 4</text>
+      <text x="522" y="164" text-anchor="middle" font-family="Bricolage Grotesque, sans-serif" font-weight="700" font-size="26" fill="#1c2b45">7 er bare en linje</text>
+    </svg>
+  </div>
+</header>
+
+<div class="adult">
+  <p><b>Til den voksne.</b> Du trenger ikke være god i matte selv. Les stasjonen høyt, prøv først med ekte klosser på bordet, og bruk skjermen etterpå. La barnet gjette før dere sjekker svaret. Feil gjetninger er en del av moroa, og det er ofte der de beste spørsmålene kommer.</p>
+  <p>En enhetskloss er den minste byggeklossen vi har: tallet 1. Alle tall er laget av enhetsklosser. Tallet 6 er seks klosser, og tallet 100 er hundre. Stasjonene er nummerert med primtall: 2, 3, 5 og 7. Kanskje barnet oppdager hvorfor underveis.</p>
+</div>
+
+<section class="station" id="kutt" style="--c:var(--b2)">
+  <div class="shead"><div class="tile t2" aria-hidden="true">2</div><h2>Kutt linja</h2></div>
+  <h3>Ved bordet</h3>
+  <p class="table">Legg 12 klosser på en rad. Kan dere dele raden i like store biter, der hver bit er minst 2 lang? Det går: biter på 2, 3, 4 eller 6. Legg bitene oppå hverandre, så blir det et rektangel. Prøv så med 7 klosser. Uansett hvordan dere deler, blir noe til overs.</p>
+  <h3>På skjermen</h3>
+  <div class="sheet">
+    <canvas id="cvK" style="height:260px" role="img" aria-label="En linje av klosser kuttes i like store biter; når det går, stables bitene til et rektangel"></canvas>
+    <div class="row">
+      <button id="kMinus" type="button" aria-label="Ett tall ned">−</button>
+      <input id="kN" type="number" min="2" max="60" value="12" aria-label="Antall klosser">
+      <button id="kPlus" type="button" aria-label="Ett tall opp">+</button>
+      <button id="kPlay" class="go" type="button">Spill av</button>
+      <button id="kNext" type="button">Neste kutt</button>
+    </div>
+    <p class="read" id="kRead"></p>
+  </div>
+  <p>Et tall som ikke kan deles i like store biter, kalles et primtall. Det kan bare ligge som én lang linje. Alle andre tall kan brettes til et rektangel, og de kalles sammensatte tall.</p>
+  <h3>Spør barnet</h3>
+  <ul class="qa">
+    <li>Hvilke tall fra 2 til 20 kan bare ligge som en linje?<details><summary>Svar</summary><p>2, 3, 5, 7, 11, 13, 17 og 19.</p></details></li>
+    <li>Er 1 et primtall?<details><summary>Svar</summary><p>Nei. Et primtall må ha minst to klosser. Da finnes det også bare én måte å bygge hvert tall av primtall på.</p></details></li>
+    <li>Hvorfor er 2 det eneste partallet som er et primtall?<details><summary>Svar</summary><p>Alle andre partall kan deles i biter på 2.</p></details></li>
+  </ul>
+  <h3>Visste du?</h3>
+  <p class="fact">Euklid viste for rundt 2300 år siden at primtallene aldri tar slutt. Uansett hvor langt du teller, kommer det alltid flere [1].</p>
+</section>
+
+<section class="station" id="silen" style="--c:var(--b3)">
+  <div class="shead"><div class="tile t3" aria-hidden="true">3</div><h2>Silen</h2></div>
+  <h3>Ved bordet</h3>
+  <p class="table">Skriv tallene fra 1 til 100 på et ark, ti på hver rad, og finn fram fargeblyanter. Én farge for hvert primtall dere finner.</p>
+  <p>Nå finner vi alle primtallene opp til 100 på én gang, med et triks som er over 2000 år gammelt. 2 er et primtall. Stryk alle tallene i gangetabellen til 2, men ikke 2 selv. Det første tallet som ikke er strøket, er 3. Det er også et primtall, så stryk gangetabellen til 3. Så 5, og så 7. Det som står igjen til slutt, er primtallene.</p>
+  <h3>På skjermen</h3>
+  <div class="sheet">
+    <div class="sieve" id="sieve" aria-label="Tallene fra 1 til 100"></div>
+    <div class="row">
+      <button id="sNext" class="go" type="button">Neste primtall</button>
+      <button id="sPlay" type="button">Spill av alt</button>
+      <button id="sReset" type="button">Start på nytt</button>
+    </div>
+    <p class="read" id="sRead" aria-live="polite">Trykk på «Neste primtall». Du kan også trykke på et tall for å se hva det er bygget av.</p>
+  </div>
+  <h3>Spør barnet</h3>
+  <ul class="qa">
+    <li>Hvorfor trenger vi ikke stryke gangetabellen til 4?<details><summary>Svar</summary><p>Alle tallene i den er allerede strøket av 2.</p></details></li>
+    <li>Hvor mange primtall finnes det fra 1 til 100?<details><summary>Svar</summary><p>25.</p></details></li>
+    <li>Hvorfor kan vi stoppe etter 7?<details><summary>Svar</summary><p>Neste primtall er 11, og 11 × 11 = 121 er større enn 100. De mindre tallene i gangetabellen til 11, som 22, 33 og 55, er allerede strøket av 2, 3, 5 eller 7.</p></details></li>
+  </ul>
+  <h3>Visste du?</h3>
+  <p class="fact">Metoden kalles Eratosthenes' sil [2]. Eratosthenes var sjef for biblioteket i Alexandria, og han regnet også ut hvor stor jorda er ved å måle skygger.</p>
+</section>
+
+<section class="station" id="hjulene" style="--c:var(--b5)">
+  <div class="shead"><div class="tile t5" aria-hidden="true">5</div><h2>Primtallshjulene</h2></div>
+  <h3>Ved bordet</h3>
+  <p class="table">Legg 14 klosser på en rad og del dem i biter på 3. Hvor mange blir til overs? Det blir 2, og det tallet kaller vi resten.</p>
+  <p>Tenk deg et hjul for hvert av primtallene 2, 3, 5 og 7. Hjulet viser hvor mange klosser som blir til overs når du deler tallet i biter av den størrelsen. For hvert nytt tall går alle hjulene ett hakk rundt, samtidig. Står et hjul på null, går tallet opp i det primtallet. Står ingen hjul på null, har tallet ingen små faktorer.</p>
+  <h3>På skjermen</h3>
+  <div class="sheet">
+    <div style="display:flex;align-items:baseline;gap:12px;margin-bottom:10px"><span class="big" id="wN">1</span><span id="wDig" style="color:var(--muted)"></span></div>
+    <div class="wheels" id="wheels"></div>
+    <p class="read" id="wRead" aria-live="polite" style="color:var(--ink)"></p>
+    <div class="row">
+      <button id="wMinus" type="button" aria-label="Ett tall ned">−</button>
+      <button id="wPlus" type="button" aria-label="Ett tall opp">+</button>
+      <button id="wPlay" class="go" type="button">Spill av</button>
+      <input id="wSl" type="range" min="1" max="210" step="1" value="1" aria-label="Velg tall">
+    </div>
+  </div>
+  <h3>Spør barnet</h3>
+  <ul class="qa">
+    <li>Finn et tall der tre hjul står på null samtidig.<details><summary>Svar</summary><p>For eksempel 30 (2, 3 og 5), 42 (2, 3 og 7) eller 70 (2, 5 og 7).</p></details></li>
+    <li>Når står alle fire hjulene på null samtidig for første gang?<details><summary>Svar</summary><p>På 210, fordi 2 × 3 × 5 × 7 = 210.</p></details></li>
+    <li>Hva skjer på 121?<details><summary>Svar</summary><p>Ingen hjul står på null, men 121 = 11 × 11. Hjulene blir lurt, og vi trenger et nytt hjul med 11 hakk.</p></details></li>
+  </ul>
+  <h3>Visste du?</h3>
+  <p class="fact">Dette kalles et restsystem [3]. Kinesiske matematikere brukte ideen for over 1500 år siden, og datamaskiner bruker den fortsatt til rask regning, fordi både pluss og gange kan regnes hjul for hjul.</p>
+</section>
+
+<section class="station" id="goldbach" style="--c:var(--b7)">
+  <div class="shead"><div class="tile t7" aria-hidden="true">7</div><h2>To primtallslinjer</h2></div>
+  <h3>Ved bordet</h3>
+  <p class="table">Legg 10 klosser på en rad. Klarer dere å kutte på ett sted, slik at begge bitene blir primtallslinjer? 3 og 7 går. Finnes det en måte til?</p>
+  <p>Christian Goldbach spurte i et brev til Leonhard Euler i 1742 om alle partall større enn 2 kan deles slik [4]. Ingen har klart å bevise det, selv etter nesten 300 år. Datamaskiner har sjekket alle partall opp til 4 000 000 000 000 000 000, og det har gått hver eneste gang [5].</p>
+  <h3>På skjermen</h3>
+  <div class="sheet">
+    <canvas id="cvG" style="height:220px" role="img" aria-label="En linje av klosser kuttes i to; begge bitene får farge når begge er primtallslinjer, og alle måtene som er funnet, vises under"></canvas>
+    <div class="row">
+      <button id="gMinus" type="button" aria-label="To ned">−</button>
+      <input id="gN" type="number" min="4" max="100" step="2" value="10" aria-label="Partall">
+      <button id="gPlus" type="button" aria-label="To opp">+</button>
+      <button id="gPlay" class="go" type="button">Prøv å kutte</button>
+      <button id="gNext" type="button">Neste kutt</button>
+    </div>
+    <p class="read" id="gRead"></p>
+    <canvas id="cvC" style="height:200px;margin-top:14px" role="img" aria-label="Goldbachs komet: en prikk for hvert partall opp til 1000, høyden er antall måter, og tallet ditt har en ring rundt seg"></canvas>
+  </div>
+  <p>Bildet nederst kalles Goldbachs komet. Hver prikk er et partall, og jo høyere prikken står, jo flere måter finnes det. De gule prikkene er tall som 3 går opp i, og de har flest måter.</p>
+  <h3>Spør barnet</h3>
+  <ul class="qa">
+    <li>Hvilket partall under 100 kan kuttes på flest måter?<details><summary>Svar</summary><p>90, på 9 måter: 7 + 83, 11 + 79, 17 + 73, 19 + 71, 23 + 67, 29 + 61, 31 + 59, 37 + 53 og 43 + 47.</p></details></li>
+    <li>Kan du finne et partall som ikke går?<details><summary>Svar</summary><p>Ingen har funnet et. Den som gjør det, har løst et av de mest berømte uløste problemene i matematikken.</p></details></li>
+  </ul>
+  <h3>Visste du?</h3>
+  <p class="fact">Det nærmeste vi har kommet et bevis: Harald Helfgott viste i 2013 at alle oddetall større enn 5 kan skrives som summen av tre primtall [6].</p>
+</section>
+
+<section class="end">
+  <h2>Etterpå</h2>
+  <p style="margin-top:12px">Barnet har nå jobbet med de samme spørsmålene som matematikere har brukt over 2000 år på, og ett av dem er fortsatt uløst. Vil dere bygge videre, kan dere se hvert tall settes sammen i 3D på siden <a href="bricks.html">Numbers built from unitbricks</a> (på engelsk), med primtallene som kanter. Den nysgjerrige voksne kan fortsette med <a href="index.html">Riemannhypotesen, tegnet med sirkler</a> (også på engelsk).</p>
+  <p class="closing">Matematikeren bor i alle. Det eneste den trenger, er et godt spørsmål og noen som venter på svaret.</p>
+</section>
+
+<footer>
+  <p>Idé og enhetsklosser: Sanjin Redzic. Koden er skrevet med Claude fra Anthropic. Del gjerne siden med andre foreldre og lærere.</p>
+  <ol>
+    <li>Euklid, <i>Elementer</i>, bok IX, setning 20.</li>
+    <li>Nikomachos fra Gerasa, <i>Innføring i aritmetikk</i>, bok I, kapittel 13.</li>
+    <li><i>Sunzi suanjing</i> (ca. år 400) og C. F. Gauss, <i>Disquisitiones Arithmeticae</i>, 1801, artikkel 32 til 36.</li>
+    <li>Brev fra C. Goldbach til L. Euler, 7. juni 1742, og Eulers svar 30. juni 1742, i P.-H. Fuss (red.), <i>Correspondance mathématique et physique</i>, bind 1, St. Petersburg 1843.</li>
+    <li>T. Oliveira e Silva, S. Herzog, S. Pardi, «Empirical verification of the even Goldbach conjecture and computation of prime gaps up to 4·10¹⁸», <i>Mathematics of Computation</i> 83 (2014), s. 2033 til 2060.</li>
+    <li>H. A. Helfgott, «The ternary Goldbach problem», <a href="https://arxiv.org/abs/1501.05438">arXiv:1501.05438</a> (2015).</li>
+  </ol>
+</footer>
+</main>
+
+<script>
+(function(){
+"use strict";
+const $=id=>document.getElementById(id);
+const reduce=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+const INK="#1c2b45", MUTED="#56667d", EDGE="#c9d5e2", GREY="#d3dae3";
+const DISP='"Bricolage Grotesque", "Trebuchet MS", sans-serif';
+const PAL=["#d6382c","#2f6fd0","#f2c94c","#2e9a55","#f08a2b","#8e5bd6","#22b3c4","#c2185b"];
+function isPrime(n){ if(n<2) return false; for(let q=2;q*q<=n;q++) if(n%q===0) return false; return true; }
+function factor(n){ const f=[]; let m=n; for(let p=2;p*p<=m;p++){ while(m%p===0){ f.push(p); m/=p; } } if(m>1) f.push(m); return f; }
+function primeIndex(p){ let c=0; for(let q=2;q<p;q++) if(isPrime(q)) c++; return c; }
+function pcol(p){ return PAL[primeIndex(p)%PAL.length]; }
+function onCol(hex){ return hex==="#f2c94c"?"#3a2d00":"#ffffff"; }
+function fit(c){ const r=c.getBoundingClientRect(), dp=window.devicePixelRatio||1; const w=Math.max(1,Math.round(r.width*dp)), h=Math.max(1,Math.round(r.height*dp)); if(c.width!==w||c.height!==h){ c.width=w; c.height=h; } const g=c.getContext("2d"); g.setTransform(1,0,0,1,0,0); g.clearRect(0,0,w,h); return {g,W:w,H:h,d:dp}; }
+function brick(g,x,y,s,col,stud){ const r=Math.min(s*0.18,6); g.fillStyle=col; g.beginPath(); if(g.roundRect) g.roundRect(x,y,s,s,r); else g.rect(x,y,s,s); g.fill(); if(stud&&s>10){ g.fillStyle="rgba(255,255,255,0.38)"; g.beginPath(); g.arc(x+s/2,y+s/2,s*0.24,0,2*Math.PI); g.fill(); } }
+function say(g,W,d,t,y,col,size){ const pad=12*d; let f=size*d; g.font="700 "+f+"px "+DISP; while(g.measureText(t).width>W-2*pad&&f>10*d){ f-=1*d; g.font="700 "+f+"px "+DISP; } g.fillStyle=col; g.textAlign="center"; g.fillText(t,W/2,y); g.textAlign="left"; }
+const plural=(n,one,many)=>n===1?one:many;
+
+/* ---------- hero: twelve bricks fold into 3 × 4, seven stay a line ---------- */
+(function(){
+  const NS="http://www.w3.org/2000/svg", S=30, G=2, h12=$("h12"), h7=$("h7");
+  function mk(parent,x,y,col){ const g=document.createElementNS(NS,"g"); g.setAttribute("class","hb"); g.style.transition="transform 1.1s cubic-bezier(.5,0,.2,1)"; g.style.transform="translate("+x+"px,"+y+"px)";
+    const r=document.createElementNS(NS,"rect"); r.setAttribute("width",S); r.setAttribute("height",S); r.setAttribute("rx",5); r.setAttribute("fill",col);
+    const c=document.createElementNS(NS,"circle"); c.setAttribute("cx",S/2); c.setAttribute("cy",S/2); c.setAttribute("r",7); c.setAttribute("fill","rgba(255,255,255,0.38)");
+    g.appendChild(r); g.appendChild(c); parent.appendChild(g); return g; }
+  const line12=[], target=[];
+  for(let i=0;i<12;i++){ line12.push(mk(h12,8+i*(S+G),70,"#2f6fd0")); target.push([194-2*(S+G)+(i%4)*(S+G)+G/2, 30+Math.floor(i/4)*(S+G)]); }
+  for(let i=0;i<7;i++) mk(h7,522-3.5*(S+G)+i*(S+G)+G/2,70,"#2e9a55");
+  function fold(){ line12.forEach((g,i)=>{ g.style.transform="translate("+target[i][0]+"px,"+target[i][1]+"px)"; }); $("l12").setAttribute("opacity","1"); }
+  if(reduce){ line12.forEach(g=>g.style.transition="none"); fold(); } else setTimeout(fold,900);
+})();
+
+/* ---------- station 2: cut the line ---------- */
+let kN=12, kK=2, kWorks=[], kDone=false, kTimer=null;
+function kStop(){ if(kTimer){ clearInterval(kTimer); kTimer=null; } $("kPlay").textContent=kDone?"Start igjen":"Spill av"; }
+function kReset(){ kK=2; kWorks=[]; kDone=Math.floor(kN/2)<2; if(!kDone&&kN%kK===0) kWorks.push(kK); kStop(); drawK(); }
+function kStep(){ if(kDone) return; if(kK+1>Math.floor(kN/2)){ kDone=true; kStop(); } else { kK++; if(kN%kK===0) kWorks.push(kK); } drawK(); }
+function setK(v){ kN=Math.max(2,Math.min(60,Math.round(v)||2)); $("kN").value=kN; kReset(); }
+function drawK(){
+  const cv=$("cvK"), cw=cv.clientWidth||600, f0=factor(kN)[0], rows=f0===kN?0:kN/f0; // canvas height fits the tallest stack this number can make
+  cv.style.height=Math.round(16+Math.min(30,(cw-24)/kN)+44+(rows?Math.min(220,24*rows,(cw-24)/f0*rows):56)+14)+"px";
+  const {g,W,H,d}=fit(cv), pad=12*d, k=kDone?null:kK;
+  const pieces=k?Math.floor(kN/k):0, left=k?kN%k:0, nG=k?Math.ceil(kN/k)-1:0;
+  const gap=k?Math.max(3*d,Math.min(10*d,(W-2*pad)/kN*0.45)):0;
+  const u=Math.min(30*d,(W-2*pad-nG*gap)/kN), y0=16*d, x0=(W-(kN*u+nG*gap))/2;
+  const prime=kDone&&kWorks.length===0;
+  for(let i=0;i<kN;i++){
+    const j=k?Math.floor(i/k):0, x=x0+i*u+(k?j*gap:0);
+    let col=GREY; if(k) col=j<pieces?(j%2?"#7fb0ef":"#2f6fd0"):GREY; else if(prime) col=pcol(kN);
+    brick(g,x+0.5*d,y0,u-1.5*d,col,true);
+    if(k&&j>=pieces){ g.strokeStyle="#d6382c"; g.lineWidth=2*d; g.strokeRect(x+0.5*d,y0,u-1.5*d,u-1.5*d); }
+  }
+  let msg="";
+  const yT=y0+u+30*d;
+  if(k){
+    if(left===0){
+      msg="Biter på "+k+": "+pieces+" biter, ingenting til overs. "+kN+" = "+k+" × "+pieces+".";
+      say(g,W,d,"Det går! "+kN+" = "+k+" × "+pieces,yT,"#2e9a55",19);
+      const top=yT+14*d, v=Math.min(24*d,(H-top-8*d)/pieces,(W-2*pad)/k), rx=W/2-k*v/2;
+      for(let r=0;r<pieces;r++) for(let c=0;c<k;c++) brick(g,rx+c*v,top+r*v,v-1.5*d,r%2?"#7fb0ef":"#2f6fd0",v>14*d);
+    } else {
+      msg="Biter på "+k+": "+pieces+" "+plural(pieces,"bit","biter")+" og "+left+" til overs.";
+      say(g,W,d,left+" til overs. Det går ikke.",yT,"#d6382c",19);
+    }
+  } else if(prime){
+    say(g,W,d,kN+" er et primtall!",yT+10*d,pcol(kN)==="#f2c94c"?"#a07c00":pcol(kN),30);
+    say(g,W,d,"Det kan bare ligge som én linje.",yT+44*d,INK,18);
+  } else {
+    say(g,W,d,kN+" er et sammensatt tall.",yT+10*d,"#2e9a55",26);
+    say(g,W,d,"Det kan brettes på "+kWorks.length+" "+plural(kWorks.length,"måte","måter")+".",yT+44*d,INK,18);
+  }
+  const works=kWorks.length?"Kutt som har gått: biter på "+kWorks.join(", ")+".":"Ingen kutt har gått så langt.";
+  $("kRead").textContent=(msg?msg+" ":"")+(prime?"Hvert forsøk ga noe til overs.":works);
+}
+$("kMinus").onclick=()=>setK(kN-1); $("kPlus").onclick=()=>setK(kN+1);
+$("kN").addEventListener("change",function(){ setK(+this.value); });
+$("kNext").onclick=()=>{ if(kTimer) kStop(); kStep(); };
+$("kPlay").onclick=()=>{ if(kTimer){ kStop(); return; } if(kDone) kReset(); $("kPlay").textContent="Pause"; kTimer=setInterval(()=>{ kStep(); if(kDone) kStop(); },reduce?600:1100); };
+
+/* ---------- station 3: the sieve ---------- */
+const SP=[2,3,5,7]; let sIdx=0, sBusy=false, sDone=false, sAuto=false; const by=new Array(101).fill(0), pr=new Array(101).fill(false);
+const cells=[];
+(function(){ const box=$("sieve"); for(let n=1;n<=100;n++){ const b=document.createElement("button"); b.type="button"; b.textContent=n; b.setAttribute("aria-label","Tallet "+n); b.onclick=()=>tapS(n); box.appendChild(b); cells[n]=b; } })();
+function paintS(n){ const b=cells[n]; b.className=""; b.style.background="#fff"; b.style.color=""; b.style.borderColor="";
+  if(n===1){ b.className="one"; return; }
+  if(pr[n]){ const c=n<=7?pcol(n):INK; b.style.background=c; b.style.borderColor=c; b.style.color=onCol(c); return; }
+  if(by[n]){ b.className="x"; b.style.background=pcol(by[n])+"38"; b.style.borderColor=pcol(by[n])+"80"; } }
+function resetS(){ sIdx=0; sBusy=false; sDone=false; sAuto=false; by.fill(0); pr.fill(false); for(let n=1;n<=100;n++) paintS(n); $("sRead").textContent="Trykk på «Neste primtall». Du kan også trykke på et tall for å se hva det er bygget av."; }
+function finishS(){ let c=0; for(let n=2;n<=100;n++) if(!by[n]){ pr[n]=true; paintS(n); c++; } sDone=true; sAuto=false;
+  $("sRead").textContent="Ferdig! Neste tall som står igjen, er 11, men 11 × 11 = 121 er større enn 100. Alt som står igjen, er primtall. Det blir "+c+" primtall til sammen, medregnet 2, 3, 5 og 7."; }
+function stepS(){ if(sBusy||sDone) return; if(sIdx>=SP.length){ finishS(); return; }
+  const p=SP[sIdx++]; pr[p]=true; paintS(p); sBusy=true;
+  $("sRead").textContent=p+" er et primtall. Nå stryker vi alle tallene i gangetabellen til "+p+": "+(2*p)+", "+(3*p)+", "+(4*p)+" og så videre.";
+  const ms=[]; for(let m=2*p;m<=100;m+=p) ms.push(m);
+  const done=()=>{ sBusy=false; if(sAuto) setTimeout(stepS,reduce?200:700); };
+  if(reduce){ ms.forEach(m=>{ if(!by[m]) by[m]=p; paintS(m); }); done(); return; }
+  let i=0; (function tick(){ if(i>=ms.length){ done(); return; } const m=ms[i++]; if(!by[m]){ by[m]=p; paintS(m); } setTimeout(tick,Math.max(25,420/ms.length*2)); })();
+}
+function tapS(n){ if(n===1){ $("sRead").textContent="1 er verken primtall eller sammensatt. Det er bare én enhetskloss."; return; }
+  if(isPrime(n)){ $("sRead").textContent=n+" er et primtall."+(pr[n]?"":" Klarer du å finne det med silen?"); return; }
+  $("sRead").textContent=n+" = "+factor(n).join(" × ")+"."+(by[n]?" Det ble strøket av "+by[n]+".":""); }
+$("sNext").onclick=()=>{ sAuto=false; stepS(); };
+$("sPlay").onclick=()=>{ if(sDone) resetS(); sAuto=true; stepS(); };
+$("sReset").onclick=resetS;
+
+/* ---------- station 5: the prime wheels ---------- */
+const WP=[2,3,5,7]; let wN=1, wTimer=null;
+(function(){ const NS="http://www.w3.org/2000/svg", box=$("wheels");
+  WP.forEach(p=>{ const col=pcol(p), d=document.createElement("div"); d.className="wheel";
+    let ticks=""; for(let k=0;k<p;k++){ const a=2*Math.PI*k/p-Math.PI/2; ticks+='<circle cx="'+(42+31*Math.cos(a)).toFixed(2)+'" cy="'+(42+31*Math.sin(a)).toFixed(2)+'" r="'+(k?3:5)+'" fill="'+(k?"#a3b0c0":col)+'"/>'; }
+    d.innerHTML='<svg viewBox="0 0 84 84" aria-hidden="true"><circle id="wf'+p+'" cx="42" cy="42" r="38" fill="#fff" stroke="'+col+'" stroke-width="3"/>'+ticks+'<line id="wh'+p+'" x1="42" y1="42" x2="42" y2="16" stroke="'+INK+'" stroke-width="4" stroke-linecap="round"/><circle cx="42" cy="42" r="4" fill="'+INK+'"/></svg><div class="d" id="wd'+p+'">1</div><div class="m">rest ved '+p+'</div>';
+    box.appendChild(d); }); })();
+function showW(){ const r=WP.map(p=>wN%p); $("wN").textContent=wN; $("wSl").value=wN; $("wDig").textContent="resten: ("+r.join(", ")+")";
+  WP.forEach((p,i)=>{ const a=2*Math.PI*r[i]/p-Math.PI/2, h=$("wh"+p), col=pcol(p); h.setAttribute("x2",(42+26*Math.cos(a)).toFixed(2)); h.setAttribute("y2",(42+26*Math.sin(a)).toFixed(2)); h.setAttribute("stroke",r[i]?INK:col); $("wf"+p).setAttribute("fill",r[i]?"#fff":col+"30"); const e=$("wd"+p); e.textContent=r[i]; e.style.color=r[i]?INK:(col==="#f2c94c"?"#a07c00":col); });
+  const z=WP.filter((p,i)=>r[i]===0); let m;
+  const list=a=>a.length<2?String(a[0]):a.slice(0,-1).join(", ")+" og "+a[a.length-1];
+  if(wN===1) m="1 har ingen hjul på null, men 1 er ikke et primtall.";
+  else if(WP.includes(wN)) m="Primtall! Bare sitt eget hjul står på null.";
+  else if(z.length) m="Går opp i "+list(z)+". Hele faktoriseringen: "+wN+" = "+factor(wN).join(" × ")+".";
+  else if(wN<121) m="Primtall! Ingen hjul står på null.";
+  else m=isPrime(wN)?"Primtall! Ingen hjul står på null, men etter 121 trenger vi flere hjul for å være helt sikre.":"Lurt! Ingen hjul står på null, men "+wN+" = "+factor(wN).join(" × ")+". Vi trenger et hjul med "+factor(wN)[0]+" hakk.";
+  $("wRead").textContent=m; }
+function wStop(){ if(wTimer){ clearInterval(wTimer); wTimer=null; } $("wPlay").textContent="Spill av"; }
+$("wMinus").onclick=()=>{ wStop(); wN=wN<=1?210:wN-1; showW(); };
+$("wPlus").onclick=()=>{ wStop(); wN=wN>=210?1:wN+1; showW(); };
+$("wSl").oninput=e=>{ wStop(); wN=+e.target.value; showW(); };
+$("wPlay").onclick=()=>{ if(wTimer){ wStop(); return; } $("wPlay").textContent="Pause"; wTimer=setInterval(()=>{ wN=wN>=210?1:wN+1; showW(); },reduce?900:800); };
+
+/* ---------- station 7: two prime lines ---------- */
+let gN=10, gPr=[], gAll=[], gI=0, gWays=[], gDone=false, gTimer=null;
+function gStop(){ if(gTimer){ clearInterval(gTimer); gTimer=null; } $("gPlay").textContent=gDone?"Prøv igjen":"Prøv å kutte"; }
+function gReset(){ gPr=[]; for(let p=2;p<=gN/2;p++) if(isPrime(p)) gPr.push(p); gAll=gPr.filter(p=>isPrime(gN-p)); gI=0; gWays=[]; gDone=gPr.length===0; if(!gDone&&isPrime(gN-gPr[0])) gWays.push(gPr[0]); gStop(); drawG(); drawC(); }
+function gStep(){ if(gDone) return; if(gI+1>=gPr.length){ gDone=true; gStop(); } else { gI++; if(isPrime(gN-gPr[gI])) gWays.push(gPr[gI]); } drawG(); }
+function setG(v){ let n=Math.round(v)||4; if(n%2) n++; gN=Math.max(4,Math.min(100,n)); $("gN").value=gN; gReset(); }
+function drawG(){
+  const cv=$("cvG"), cw=cv.clientWidth||600, gC=Math.max(6,Math.min(14,(cw-24)*0.03)), uC=Math.min(30,(cw-24-gC)/gN);
+  cv.style.height=Math.round(24+uC+40+Math.max(1,gAll.length)*16+12)+"px";
+  const {g,W,H,d}=fit(cv), pad=12*d, p=gDone?null:gPr[gI], q=p?gN-p:0;
+  const gap=p?gC*d:0, u=Math.min(30*d,(W-2*pad-gap)/gN), y0=24*d, x0=(W-(gN*u+gap))/2;
+  for(let i=0;i<gN;i++){ const right=p&&i>=p, x=x0+i*u+(right?gap:0); let col=GREY; if(p) col=right?(isPrime(q)?pcol(q):GREY):pcol(p); brick(g,x+0.5*d,y0,u-1.5*d,col,u>12*d); }
+  if(p&&!isPrime(q)){ g.strokeStyle="#d6382c"; g.lineWidth=2*d; g.strokeRect(x0+p*u+gap,y0-1*d,q*u-1*d,u+0.5*d); }
+  if(p){ g.font="700 "+(14*d)+"px "+DISP; g.textAlign="center"; g.fillStyle=INK; g.fillText(String(p),x0+p*u/2,y0-7*d); g.fillText(String(q),x0+p*u+gap+q*u/2,y0-7*d); g.textAlign="left"; }
+  const yM=y0+u+28*d;
+  if(p){ const ok=isPrime(q); say(g,W,d,ok?p+" + "+q+": begge er primtallslinjer ✓":p+" + "+q+": "+q+" er ikke et primtall ("+factor(q).join(" × ")+") ✗",yM,ok?"#2e9a55":"#d6382c",17); }
+  else say(g,W,d,gN+" kan kuttes i to primtallslinjer på "+gWays.length+" "+plural(gWays.length,"måte","måter")+" ✓",yM,"#2e9a55",18);
+  const top=yM+12*d, avail=H-top-6*d, lw=(W-2*pad)*0.7, v=lw/gN, r=Math.min(16*d,avail/Math.max(1,gAll.length));
+  g.font="700 "+Math.min(14*d,Math.max(10*d,r*0.85))+"px "+DISP;
+  gWays.forEach((a,k)=>{ const b=gN-a, y=top+k*r, h=Math.max(3*d,r-3*d), gp=Math.max(3*d,v*0.6);
+    g.fillStyle=pcol(a); g.fillRect(pad,y,a*v,h); g.fillStyle=pcol(b); g.fillRect(pad+a*v+gp,y,b*v,h);
+    if(v>4*d){ g.fillStyle="rgba(255,255,255,0.55)"; for(let i=1;i<gN;i++){ if(i===a) continue; g.fillRect(pad+i*v+(i>a?gp:0)-0.5*d,y,1*d,h); } }
+    g.fillStyle=INK; g.fillText(a+" + "+b,pad+lw+gp+10*d,y+h*0.9); });
+  const list=gWays.map(a=>a+" + "+(gN-a));
+  $("gRead").textContent=gDone?gN+" = "+list.join(" = ")+" ("+gWays.length+" "+plural(gWays.length,"måte","måter")+")":(list.length?"Funnet så langt: "+list.join(", "):"Ingen måte funnet ennå.");
+}
+const CMAX=1000, COMET=[]; for(let n=4;n<=CMAX;n+=2){ let c=0; for(let p=2;p<=n/2;p++) if(isPrime(p)&&isPrime(n-p)) c++; COMET.push([n,c]); }
+function drawC(){
+  const {g,W,H,d}=fit($("cvC")), L=34*d, R=10*d, T=12*d, B=24*d;
+  let ymax=0; COMET.forEach(c=>{ if(c[1]>ymax) ymax=c[1]; }); ymax=Math.ceil(ymax/10)*10;
+  const X=n=>L+(n/CMAX)*(W-L-R), Y=c=>H-B-(c/ymax)*(H-T-B);
+  g.strokeStyle=EDGE; g.lineWidth=1*d; g.font=(11*d)+"px "+DISP; g.fillStyle=MUTED;
+  for(let n=0;n<=CMAX;n+=250){ g.beginPath(); g.moveTo(X(n),T); g.lineTo(X(n),H-B); g.stroke(); g.textAlign="center"; g.fillText(String(n),X(n),H-B+15*d); }
+  for(let c=0;c<=ymax;c+=10){ g.beginPath(); g.moveTo(L,Y(c)); g.lineTo(W-R,Y(c)); g.stroke(); g.textAlign="right"; g.fillText(String(c),L-5*d,Y(c)+4*d); }
+  g.textAlign="left";
+  const rad=Math.max(1.6*d,Math.min(2.6*d,W/500));
+  COMET.forEach(([n,c])=>{ g.fillStyle=n%3===0?"#e0b232":"#2f6fd0"; g.globalAlpha=n%3===0?0.9:0.6; g.beginPath(); g.arc(X(n),Y(c),rad,0,2*Math.PI); g.fill(); });
+  g.globalAlpha=1; g.font="700 "+(12*d)+"px "+DISP; g.fillStyle="#a07c00"; g.fillText("● 3 går opp i tallet",L+8*d,T+12*d); g.fillStyle="#2f6fd0"; g.fillText("● andre partall",L+8*d,T+28*d);
+  const c=COMET[(gN-4)/2][1]; g.strokeStyle="#d6382c"; g.lineWidth=2.5*d; g.beginPath(); g.arc(X(gN),Y(c),7*d,0,2*Math.PI); g.stroke();
+  const t=gN+": "+c+" "+plural(c,"måte","måter"); g.font="700 "+(13*d)+"px "+DISP; const tw=g.measureText(t).width; let tx=X(gN)+11*d; if(tx+tw>W-R) tx=X(gN)-11*d-tw; let ty=Y(c)-14*d; if(ty<T+44*d) ty=Y(c)+22*d;
+  g.fillStyle="rgba(255,255,255,0.9)"; g.fillRect(tx-4*d,ty-13*d,tw+8*d,18*d); g.fillStyle="#d6382c"; g.fillText(t,tx,ty);
+}
+$("gMinus").onclick=()=>setG(gN-2); $("gPlus").onclick=()=>setG(gN+2);
+$("gN").addEventListener("change",function(){ setG(+this.value); });
+$("gNext").onclick=()=>{ if(gTimer) gStop(); gStep(); };
+$("gPlay").onclick=()=>{ if(gTimer){ gStop(); return; } if(gDone) gReset(); $("gPlay").textContent="Pause"; gTimer=setInterval(()=>{ gStep(); if(gDone) gStop(); },reduce?600:1000); };
+
+window.addEventListener("resize",()=>{ drawK(); drawG(); drawC(); });
+kReset(); resetS(); showW(); gReset();
+if(document.fonts&&document.fonts.ready) document.fonts.ready.then(()=>{ drawK(); drawG(); drawC(); });
+})();
+</script>
+</body>
+</html>

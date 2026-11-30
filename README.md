@@ -55,6 +55,12 @@ The numbers in order as tiles: each prime a thin 1×p strip, every other number 
 
 Every rectangle of every factorisation (both sides at least 2) laid side by side on the real line from 2×2 upwards, standing or lying; each prime is left empty, as a dashed spire 1 wide and p tall (standing) or a gap of length p (lying). Each composite shows up as a little falling staircase of its rectangles. With the rectangles lying down the empty share of the line is predicted by li(N²) − ½li(N^{3/2}) − … against an exact composite length of about (π²/6 − 1)·N²/2: roughly 1/(1 + (π²/6 − 1)·ln N), so 20% empty at 1,000 and 12% at 100,000.
 
+## Primtall med enhetsklosser (Norwegian course for kids)
+
+👉 **https://ninjas1337.github.io/Riemann-Hypothesis-Drawn-with-Circles/primtallskurs.html**
+
+A four-station course in Norwegian for children and parents at the kitchen table, built on the unitbricks: 2 Kutt linja (cut a line into equal pieces; primes leave something over), 3 Silen (the sieve of Eratosthenes up to 100), 5 Primtallshjulene (remainder wheels for 2, 3, 5 and 7; a wheel at zero shows a factor, and 121 = 11 × 11 is the first number that fools them), and 7 To primtallslinjer (Goldbach's question, with Goldbach's comet). Each station has an activity with real blocks, an interactive panel, questions with answers and a short fact. The stations are numbered with primes.
+
 ## Numbers Built from Unitbricks
 
 👉 **https://ninjas1337.github.io/Riemann-Hypothesis-Drawn-with-Circles/bricks.html**
