@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Primtall med enhetsklosser: et kurs for barn og voksne</title>
-<meta name="description" content="Et kurs for barn og voksne ved kjøkkenbordet, i fire stasjoner: kutt linja, silen, primtallshjulene og to primtallslinjer. Alt dere trenger, er denne siden og en håndfull klosser.">
+<meta name="description" content="Et kurs for barn og voksne ved kjøkkenbordet, i tre stasjoner: kutt linja, silen og to primtallslinjer. Alt dere trenger, er denne siden og en håndfull klosser.">
 <meta property="og:title" content="Primtall med enhetsklosser">
-<meta property="og:description" content="Et kurs for barn og voksne ved kjøkkenbordet, i fire stasjoner. Alt dere trenger, er denne siden og en håndfull klosser.">
+<meta property="og:description" content="Et kurs for barn og voksne ved kjøkkenbordet, i tre stasjoner. Alt dere trenger, er denne siden og en håndfull klosser.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://ninjas1337.github.io/Riemann-Hypothesis-Drawn-with-Circles/primtallskurs.html">
 <meta property="og:image" content="https://ninjas1337.github.io/Riemann-Hypothesis-Drawn-with-Circles/primtallskurs-preview.png">
@@ -43,7 +43,7 @@ a{color:var(--sky)}
 .shead{display:flex;align-items:center;gap:16px;margin-bottom:14px}
 .tile{flex:none;width:64px;height:64px;border-radius:12px;display:grid;place-items:center;font-family:var(--display);font-weight:800;font-size:2rem;color:#fff;position:relative}
 .tile::after{content:"";position:absolute;top:7px;left:50%;width:18px;height:6px;margin-left:-9px;border-radius:3px;background:rgba(255,255,255,.35)}
-.t2{background:var(--b2)}.t3{background:var(--b3)}.t5{background:var(--b5);color:#3a2d00}.t7{background:var(--b7)}
+.t2{background:var(--b2)}.t3{background:var(--b3)}.t5{background:var(--b5);color:#3a2d00}
 .table{border-left:6px solid var(--c);padding:4px 0 4px 14px;border-radius:0;margin:6px 0 16px}
 .sheet{background:var(--card);border:1.5px solid var(--edge);border-radius:14px;padding:14px;margin:12px 0 14px}
 canvas{display:block;width:100%;border-radius:8px}
@@ -83,7 +83,7 @@ footer li{margin-bottom:6px}
 
 <header>
   <h1>Primtall med enhetsklosser</h1>
-  <p class="lede">Et lite kurs for barn og voksne ved kjøkkenbordet. Det har fire stasjoner, og hver tar omtrent et kvarter. Dere trenger bare denne siden og en håndfull klosser, knapper eller mynter.</p>
+  <p class="lede">Et lite kurs for barn og voksne ved kjøkkenbordet. Det har tre stasjoner, og hver tar omtrent et kvarter. Dere trenger bare denne siden og en håndfull klosser, knapper eller mynter.</p>
   <div class="hero">
     <canvas id="hero" style="height:200px" role="img" aria-label="Tolv enhetsklosser stablet til en vegg på tre ganger fire, og sju klosser som bare kan ligge på en linje."></canvas>
   </div>
@@ -93,7 +93,7 @@ footer li{margin-bottom:6px}
   <p><b>Til den voksne.</b> Du trenger ikke være god i matte selv. Les stasjonen høyt, prøv først med ekte klosser på bordet, og bruk skjermen etterpå. La barnet gjette før dere sjekker svaret. Feil gjetninger er en del av moroa, og det er ofte der de beste spørsmålene kommer.</p>
   <p>En enhetskloss er den minste byggeklossen vi har: tallet 1. Alle tall er laget av enhetsklosser. Tallet 6 er seks klosser, og tallet 100 er hundre.</p>
   <p>Når vi ganger, er det primtallene som er byggeklossene. Alle andre tall større enn 1 kan lages ved å gange primtall sammen, for eksempel 12 = 2 × 2 × 3. Primtallene selv kan ikke lages av mindre tall på den måten. De står alene og definerer seg selv, og hvert tall kan bygges av primtall på bare én måte.</p>
-  <p>Stasjonene er nummerert med primtall: 2, 3, 5 og 7. Kanskje barnet oppdager hvorfor underveis.</p>
+  <p>Stasjonene er nummerert med primtall: 2, 3 og 5. Kanskje barnet oppdager hvorfor underveis.</p>
 </div>
 
 <section class="station" id="kutt" style="--c:var(--b2)">
@@ -148,38 +148,12 @@ footer li{margin-bottom:6px}
   <p class="fact">Metoden kalles Eratosthenes' sil [2]. Eratosthenes var sjef for biblioteket i Alexandria, og han regnet også ut hvor stor jorda er ved å måle skygger.</p>
 </section>
 
-<section class="station" id="hjulene" style="--c:var(--b5)">
-  <div class="shead"><div class="tile t5" aria-hidden="true">5</div><h2>Primtallshjulene</h2></div>
-  <h3>Ved bordet</h3>
-  <p class="table">Legg 14 klosser på en rad og del dem i biter på 3. Hvor mange blir til overs? Det blir 2, og det tallet kaller vi resten.</p>
-  <p>Tenk deg et hjul for hvert av primtallene 2, 3, 5 og 7. Hjulet viser hvor mange klosser som blir til overs når du deler tallet i biter av den størrelsen. For hvert nytt tall går alle hjulene ett hakk rundt, samtidig. Står et hjul på null, går tallet opp i det primtallet. Står ingen hjul på null, har tallet ingen små faktorer.</p>
-  <h3>På skjermen</h3>
-  <div class="sheet">
-    <div style="display:flex;align-items:baseline;gap:12px;margin-bottom:10px"><span class="big" id="wN">1</span><span id="wDig" style="color:var(--muted)"></span></div>
-    <div class="wheels" id="wheels"></div>
-    <p class="read" id="wRead" aria-live="polite" style="color:var(--ink)"></p>
-    <div class="row">
-      <button id="wMinus" type="button" aria-label="Ett tall ned">−</button>
-      <button id="wPlus" type="button" aria-label="Ett tall opp">+</button>
-      <button id="wPlay" class="go" type="button">Spill av</button>
-      <input id="wSl" type="range" min="1" max="210" step="1" value="1" aria-label="Velg tall">
-    </div>
-  </div>
-  <h3>Spør barnet</h3>
-  <ul class="qa">
-    <li>Finn et tall der tre hjul står på null samtidig.<details><summary>Svar</summary><p>For eksempel 30 (2, 3 og 5), 42 (2, 3 og 7) eller 70 (2, 5 og 7).</p></details></li>
-    <li>Når står alle fire hjulene på null samtidig for første gang?<details><summary>Svar</summary><p>På 210, fordi 2 × 3 × 5 × 7 = 210.</p></details></li>
-    <li>Hva skjer på 121?<details><summary>Svar</summary><p>Ingen hjul står på null, men 121 = 11 × 11. Hjulene blir lurt, og vi trenger et nytt hjul med 11 hakk.</p></details></li>
-  </ul>
-  <h3>Visste du?</h3>
-  <p class="fact">Dette kalles et restsystem [3]. Kinesiske matematikere brukte ideen for over 1500 år siden, og datamaskiner bruker den fortsatt til rask regning, fordi både pluss og gange kan regnes hjul for hjul.</p>
-</section>
 
-<section class="station" id="goldbach" style="--c:var(--b7)">
-  <div class="shead"><div class="tile t7" aria-hidden="true">7</div><h2>To primtallslinjer</h2></div>
+<section class="station" id="goldbach" style="--c:var(--b5)">
+  <div class="shead"><div class="tile t5" aria-hidden="true">5</div><h2>To primtallslinjer</h2></div>
   <h3>Ved bordet</h3>
   <p class="table">Legg 10 klosser på en rad. Klarer dere å kutte på ett sted, slik at begge bitene blir primtallslinjer? 3 og 7 går. Finnes det en måte til?</p>
-  <p>Christian Goldbach spurte i et brev til Leonhard Euler i 1742 om alle partall større enn 2 kan deles slik [4]. Ingen har klart å bevise det, selv etter nesten 300 år. Datamaskiner har sjekket alle partall opp til 4 000 000 000 000 000 000, og det har gått hver eneste gang [5].</p>
+  <p>Christian Goldbach spurte i et brev til Leonhard Euler i 1742 om alle partall større enn 2 kan deles slik [3]. Ingen har klart å bevise det, selv etter nesten 300 år. Datamaskiner har sjekket alle partall opp til 4 000 000 000 000 000 000, og det har gått hver eneste gang [4].</p>
   <h3>På skjermen</h3>
   <div class="sheet">
     <canvas id="cvG" style="height:220px" role="img" aria-label="En linje av klosser kuttes i to; begge bitene får farge når begge er primtallslinjer, og alle måtene som er funnet, vises under"></canvas>
@@ -200,7 +174,7 @@ footer li{margin-bottom:6px}
     <li>Kan du finne et partall som ikke går?<details><summary>Svar</summary><p>Ingen har funnet et. Den som gjør det, har løst et av de mest berømte uløste problemene i matematikken.</p></details></li>
   </ul>
   <h3>Visste du?</h3>
-  <p class="fact">Det nærmeste vi har kommet et bevis: Harald Helfgott viste i 2013 at alle oddetall større enn 5 kan skrives som summen av tre primtall [6].</p>
+  <p class="fact">Det nærmeste vi har kommet et bevis: Harald Helfgott viste i 2013 at alle oddetall større enn 5 kan skrives som summen av tre primtall [5].</p>
 </section>
 
 <section class="end">
@@ -214,7 +188,6 @@ footer li{margin-bottom:6px}
   <ol>
     <li>Euklid, <i>Elementer</i>, bok IX, setning 20.</li>
     <li>Nikomachos fra Gerasa, <i>Innføring i aritmetikk</i>, bok I, kapittel 13.</li>
-    <li><i>Sunzi suanjing</i> (ca. år 400) og C. F. Gauss, <i>Disquisitiones Arithmeticae</i>, 1801, artikkel 32 til 36.</li>
     <li>Brev fra C. Goldbach til L. Euler, 7. juni 1742, og Eulers svar 30. juni 1742, i P.-H. Fuss (red.), <i>Correspondance mathématique et physique</i>, bind 1, St. Petersburg 1843.</li>
     <li>T. Oliveira e Silva, S. Herzog, S. Pardi, «Empirical verification of the even Goldbach conjecture and computation of prime gaps up to 4·10¹⁸», <i>Mathematics of Computation</i> 83 (2014), s. 2033 til 2060.</li>
     <li>H. A. Helfgott, «The ternary Goldbach problem», <a href="https://arxiv.org/abs/1501.05438">arXiv:1501.05438</a> (2015).</li>
@@ -237,25 +210,26 @@ function primeIndex(p){ let c=0; for(let q=2;q<p;q++) if(isPrime(q)) c++; return
 function pcol(p){ return PAL[primeIndex(p)%PAL.length]; }
 function onCol(hex){ return hex==="#f2c94c"?"#3a2d00":"#ffffff"; }
 function fit(c){ const r=c.getBoundingClientRect(), dp=window.devicePixelRatio||1; const w=Math.max(1,Math.round(r.width*dp)), h=Math.max(1,Math.round(r.height*dp)); if(c.width!==w||c.height!==h){ c.width=w; c.height=h; } const g=c.getContext("2d"); g.setTransform(1,0,0,1,0,0); g.clearRect(0,0,w,h); return {g,W:w,H:h,d:dp}; }
-const DEP=0.38; /* oblique "instruction manual" view: lines stay horizontal, stacks grow upward, depth goes up and to the right */
+const CO=Math.cos(Math.PI/6), SI=0.5; /* the isometric view of the unitbricks page: top, right side and left side, with a stud on every free top */
 function shade(hex,k){ const v=parseInt(hex.slice(1),16); const r=(v>>16)&255, gg=(v>>8)&255, b=v&255; return "rgb("+Math.min(255,Math.round(r*k))+","+Math.min(255,Math.round(gg*k))+","+Math.min(255,Math.round(b*k))+")"; }
-const proj=(x,y,z)=>[x+DEP*y,-z-DEP*y];
-function bounds(cs){ let u0=1e9,u1=-1e9,v0=1e9,v1=-1e9; for(const c of cs) for(const [a,b,e] of [[0,0,0],[1,1,1.22],[1,0,0],[0,1,1.22]]){ const [u,v]=proj(c.x+a,c.y+b,c.z+e); u0=Math.min(u0,u); u1=Math.max(u1,u); v0=Math.min(v0,v); v1=Math.max(v1,v); } return {u0,u1,v0,v1}; }
+const proj=(x,y,z)=>[(x-y)*CO,(x+y)*SI-z];
+function bounds(cs){ let u0=1e9,u1=-1e9,v0=1e9,v1=-1e9; for(const c of cs) for(const [a,b,e] of [[0,0,1.3],[1,0,0],[0,1,0],[1,1,0],[0,0,0],[1,0,1.3],[0,1,1.3]]){ const [u,v]=proj(c.x+a,c.y+b,c.z+e); u0=Math.min(u0,u); u1=Math.max(u1,u); v0=Math.min(v0,v); v1=Math.max(v1,v); } return {u0,u1,v0,v1}; }
 function scene(g,cs,box,maxS,d,B){
   B=B||bounds(cs); const s=Math.min(maxS,box.w/(B.u1-B.u0),box.h/(B.v1-B.v0));
   const ox=box.x+box.w/2-(B.u0+B.u1)/2*s, oy=box.y+box.h/2-(B.v0+B.v1)/2*s;
   const S=(x,y,z)=>{ const [u,v]=proj(x,y,z); return [ox+u*s,oy+v*s]; };
   const key=(x,y,z)=>Math.round(x*100)+","+Math.round(y*100)+","+Math.round(z*100), occ=new Set(cs.map(c=>key(c.x,c.y,c.z)));
-  const lw=Math.max(0.5*d,Math.min(1.3*d,s*0.035));
+  const lw=Math.max(0.5*d,Math.min(1.4*d,s*0.04));
   const path=pts=>{ g.beginPath(); pts.forEach((p,i)=>{ const [u,v]=S(p[0],p[1],p[2]); i?g.lineTo(u,v):g.moveTo(u,v); }); g.closePath(); };
-  const face=(pts,fill)=>{ path(pts); g.fillStyle=fill; g.fill(); g.strokeStyle="rgba(0,0,0,0.28)"; g.lineWidth=lw; g.stroke(); };
-  [...cs].sort((a,b)=>b.y-a.y||a.z-b.z||a.x-b.x).forEach(c=>{ const {x,y,z,col}=c;
-    face([[x,y,z],[x+1,y,z],[x+1,y,z+1],[x,y,z+1]],shade(col,0.9));
-    face([[x,y,z+1],[x+1,y,z+1],[x+1,y+1,z+1],[x,y+1,z+1]],shade(col,1.06));
-    face([[x+1,y,z],[x+1,y+1,z],[x+1,y+1,z+1],[x+1,y,z+1]],shade(col,0.68));
-    if(!occ.has(key(x,y,z+1))&&s>6*d){ const [cx,cy]=S(x+0.5,y+0.5,z+1), r=0.3*s, hh=0.2*s;
-      for(let t=0;t<5;t++){ g.save(); g.translate(cx,cy-hh*t/4); g.transform(1,0,DEP,-DEP,0,0); g.beginPath(); g.arc(0,0,r,0,2*Math.PI); g.restore(); g.fillStyle=t<4?shade(col,0.74):shade(col,1.14); g.fill(); if(t===4){ g.strokeStyle="rgba(0,0,0,0.25)"; g.lineWidth=lw*0.8; g.stroke(); } } }
-    if(c.mark){ path([[x,y,z],[x+1,y,z],[x+1,y,z+1],[x,y,z+1]]); g.strokeStyle=BAD; g.lineWidth=2.2*d; g.stroke(); }
+  const face=(pts,fill)=>{ path(pts); g.fillStyle=fill; g.fill(); g.strokeStyle="rgba(0,0,0,0.35)"; g.lineWidth=lw; g.stroke(); };
+  [...cs].sort((a,b)=>(a.x+a.y+a.z)-(b.x+b.y+b.z)||a.z-b.z).forEach(c=>{ const {x,y,z,col}=c;
+    face([[x,y,z+1],[x+1,y,z+1],[x+1,y+1,z+1],[x,y+1,z+1]],shade(col,1.0));
+    face([[x+1,y,z],[x+1,y+1,z],[x+1,y+1,z+1],[x+1,y,z+1]],shade(col,0.72));
+    face([[x,y+1,z],[x+1,y+1,z],[x+1,y+1,z+1],[x,y+1,z+1]],shade(col,0.55));
+    if(!occ.has(key(x,y,z+1))&&s>8*d){ const [cx,cy]=S(x+0.5,y+0.5,z+1), rx=0.3*s*CO*1.15, ry=0.3*s*SI*1.15, hh=0.18*s;
+      g.fillStyle=shade(col,0.72); g.beginPath(); g.ellipse(cx,cy,rx,ry,0,0,Math.PI); g.lineTo(cx-rx,cy-hh); g.ellipse(cx,cy-hh,rx,ry,0,Math.PI,0,true); g.closePath(); g.fill();
+      g.fillStyle=shade(col,1.08); g.beginPath(); g.ellipse(cx,cy-hh,rx,ry,0,0,2*Math.PI); g.fill(); g.strokeStyle="rgba(0,0,0,0.3)"; g.lineWidth=lw*0.8; g.stroke(); }
+    if(c.mark){ path([[x,y,z+1],[x+1,y,z+1],[x+1,y+1,z+1],[x,y+1,z+1]]); g.strokeStyle=BAD; g.lineWidth=2.2*d; g.stroke(); }
   });
   return {s,S};
 }
@@ -264,12 +238,16 @@ const plural=(n,one,many)=>n===1?one:many;
 
 /* ---------- hero: a wall of 12 = 3 × 4 builds row by row next to the single line of 7 ---------- */
 let heroT=reduce?1:0;
-function heroCubes(t){ const cs=[]; for(let i=0;i<12;i++){ const r=Math.floor(i/4), loc=Math.max(0,Math.min(1,(t-r*0.28)/0.44)); if(loc<=0) continue; const e=1-Math.pow(1-loc,3); cs.push({x:i%4,y:0,z:r+(1-e)*4,col:"#2f6fd0"}); } for(let i=0;i<7;i++) cs.push({x:6+i,y:0,z:0,col:"#2e9a55"}); return cs; }
-const HB=bounds(heroCubes(1));
-function drawHero(){ const cv=$("hero"), cw=cv.clientWidth||600, s=Math.min(56,cw*0.94/(HB.u1-HB.u0)); cv.style.height=Math.round(s*(HB.v1-HB.v0)+50)+"px";
-  const {g,W,H,d}=fit(cv), {S}=scene(g,heroCubes(heroT),{x:0,y:6*d,w:W,h:H-50*d},56*d,d,HB);
-  g.font="700 "+(Math.max(14,Math.min(24,s*0.46))*d)+"px "+DISP; g.textAlign="center"; g.fillStyle=INK;
-  g.globalAlpha=Math.max(0,Math.min(1,(heroT-0.8)/0.2)); g.fillText("12 = 3 × 4",S(2,0,0)[0],H-14*d); g.globalAlpha=1; g.fillText("7 er bare en linje",S(9.5,0,0)[0],H-14*d); g.textAlign="left"; }
+function heroWall(t){ const cs=[]; for(let i=0;i<12;i++){ const r=Math.floor(i/4), loc=Math.max(0,Math.min(1,(t-r*0.28)/0.44)); if(loc<=0) continue; const e=1-Math.pow(1-loc,3); cs.push({x:i%4,y:0,z:r+(1-e)*4,col:"#2f6fd0"}); } return cs; }
+const HLINE=[]; for(let i=0;i<7;i++) HLINE.push({x:i,y:0,z:0,col:"#2e9a55"});
+const HBW=bounds(heroWall(1)), HBL=bounds(HLINE);
+function drawHero(){ const cv=$("hero"), cw=cv.clientWidth||600, wW=HBW.u1-HBW.u0, wL=HBL.u1-HBL.u0, gapU=1.6;
+  const s=Math.min(48,cw*0.94/(wW+wL+gapU)), hU=Math.max(HBW.v1-HBW.v0,HBL.v1-HBL.v0); cv.style.height=Math.round(s*hU+50)+"px";
+  const {g,W,H,d}=fit(cv), tot=(wW+wL+gapU)*s*d, x0=(W-tot)/2, bh=H-50*d;
+  scene(g,heroWall(heroT),{x:x0,y:4*d,w:wW*s*d,h:bh},s*d,d,HBW);
+  scene(g,HLINE,{x:x0+(wW+gapU)*s*d,y:4*d,w:wL*s*d,h:bh},s*d,d,HBL);
+  g.font="700 "+(Math.max(14,Math.min(24,s*0.5))*d)+"px "+DISP; g.textAlign="center"; g.fillStyle=INK;
+  g.globalAlpha=Math.max(0,Math.min(1,(heroT-0.8)/0.2)); g.fillText("12 = 3 × 4",x0+wW*s*d/2,H-14*d); g.globalAlpha=1; g.fillText("7 er bare en linje",x0+(wW+gapU+wL/2)*s*d,H-14*d); g.textAlign="left"; }
 drawHero();
 if(!reduce) setTimeout(()=>{ const t0=performance.now(); (function f(now){ heroT=Math.min(1,(now-t0)/1700); drawHero(); if(heroT<1) requestAnimationFrame(f); })(t0); },500);
 
@@ -281,8 +259,8 @@ function kStep(){ if(kDone) return; if(kK+1>Math.floor(kN/2)){ kDone=true; kStop
 function setK(v){ kN=Math.max(2,Math.min(60,Math.round(v)||2)); $("kN").value=kN; kReset(); }
 function drawK(){
   const cv=$("cvK"), cw=cv.clientWidth||600, f0=factor(kN)[0], rows=f0===kN?0:kN/f0, GU=0.45, maxG=Math.max(0,Math.ceil(kN/2)-1);
-  const sL=Math.min(34,(cw-24)/(kN+maxG*GU+DEP)), lineH=sL*(1.22+DEP);
-  const stackH=rows?Math.min(230,Math.min(30,(cw-24)/(f0+DEP))*(rows+1.6)):60; // canvas height fits the tallest wall this number can make
+  const Lx=kN+maxG*GU, sL=Math.min(30,(cw-24)/((Lx+1)*CO)), lineH=sL*((Lx+1)*SI+1.3);
+  const stackH=rows?Math.min(230,Math.min(30,(cw-24)/((f0+1)*CO))*((f0+1)*SI+rows+0.3)):60; // canvas height fits the tallest wall this number can make
   cv.style.height=Math.round(8+lineH+44+stackH+14)+"px";
   const {g,W,H,d}=fit(cv), k=kDone?null:kK;
   const pieces=k?Math.floor(kN/k):0, left=k?kN%k:0;
@@ -343,42 +321,19 @@ $("sNext").onclick=()=>{ sAuto=false; stepS(); };
 $("sPlay").onclick=()=>{ if(sDone) resetS(); sAuto=true; stepS(); };
 $("sReset").onclick=resetS;
 
-/* ---------- station 5: the prime wheels ---------- */
-const WP=[2,3,5,7]; let wN=1, wTimer=null;
-(function(){ const NS="http://www.w3.org/2000/svg", box=$("wheels");
-  WP.forEach(p=>{ const col=pcol(p), d=document.createElement("div"); d.className="wheel";
-    let ticks=""; for(let k=0;k<p;k++){ const a=2*Math.PI*k/p-Math.PI/2; ticks+='<circle cx="'+(42+31*Math.cos(a)).toFixed(2)+'" cy="'+(42+31*Math.sin(a)).toFixed(2)+'" r="'+(k?3:5)+'" fill="'+(k?"#a3b0c0":col)+'"/>'; }
-    d.innerHTML='<svg viewBox="0 0 84 84" aria-hidden="true"><circle id="wf'+p+'" cx="42" cy="42" r="38" fill="'+CARD+'" stroke="'+col+'" stroke-width="3"/>'+ticks+'<line id="wh'+p+'" x1="42" y1="42" x2="42" y2="16" stroke="'+INK+'" stroke-width="4" stroke-linecap="round"/><circle cx="42" cy="42" r="4" fill="'+INK+'"/></svg><div class="d" id="wd'+p+'">1</div><div class="m">rest ved '+p+'</div>';
-    box.appendChild(d); }); })();
-function showW(){ const r=WP.map(p=>wN%p); $("wN").textContent=wN; $("wSl").value=wN; $("wDig").textContent="resten: ("+r.join(", ")+")";
-  WP.forEach((p,i)=>{ const a=2*Math.PI*r[i]/p-Math.PI/2, h=$("wh"+p), col=pcol(p); h.setAttribute("x2",(42+26*Math.cos(a)).toFixed(2)); h.setAttribute("y2",(42+26*Math.sin(a)).toFixed(2)); h.setAttribute("stroke",r[i]?INK:col); $("wf"+p).setAttribute("fill",r[i]?CARD:col+"40"); const e=$("wd"+p); e.textContent=r[i]; e.style.color=r[i]?INK:bright(col); });
-  const z=WP.filter((p,i)=>r[i]===0); let m;
-  const list=a=>a.length<2?String(a[0]):a.slice(0,-1).join(", ")+" og "+a[a.length-1];
-  if(wN===1) m="1 har ingen hjul på null, men 1 er ikke et primtall.";
-  else if(WP.includes(wN)) m="Primtall! Bare sitt eget hjul står på null.";
-  else if(z.length) m="Går opp i "+list(z)+". Hele faktoriseringen: "+wN+" = "+factor(wN).join(" × ")+".";
-  else if(wN<121) m="Primtall! Ingen hjul står på null.";
-  else m=isPrime(wN)?"Primtall! Ingen hjul står på null, men etter 121 trenger vi flere hjul for å være helt sikre.":"Lurt! Ingen hjul står på null, men "+wN+" = "+factor(wN).join(" × ")+". Vi trenger et hjul med "+factor(wN)[0]+" hakk.";
-  $("wRead").textContent=m; }
-function wStop(){ if(wTimer){ clearInterval(wTimer); wTimer=null; } $("wPlay").textContent="Spill av"; }
-$("wMinus").onclick=()=>{ wStop(); wN=wN<=1?210:wN-1; showW(); };
-$("wPlus").onclick=()=>{ wStop(); wN=wN>=210?1:wN+1; showW(); };
-$("wSl").oninput=e=>{ wStop(); wN=+e.target.value; showW(); };
-$("wPlay").onclick=()=>{ if(wTimer){ wStop(); return; } $("wPlay").textContent="Pause"; wTimer=setInterval(()=>{ wN=wN>=210?1:wN+1; showW(); },reduce?900:800); };
-
-/* ---------- station 7: two prime lines ---------- */
+/* ---------- station 5: two prime lines ---------- */
 let gN=10, gPr=[], gAll=[], gI=0, gWays=[], gDone=false, gTimer=null;
 function gStop(){ if(gTimer){ clearInterval(gTimer); gTimer=null; } $("gPlay").textContent=gDone?"Prøv igjen":"Prøv å kutte"; }
 function gReset(){ gPr=[]; for(let p=2;p<=gN/2;p++) if(isPrime(p)) gPr.push(p); gAll=gPr.filter(p=>isPrime(gN-p)); gI=0; gWays=[]; gDone=gPr.length===0; if(!gDone&&isPrime(gN-gPr[0])) gWays.push(gPr[0]); gStop(); drawG(); drawC(); }
 function gStep(){ if(gDone) return; if(gI+1>=gPr.length){ gDone=true; gStop(); } else { gI++; if(isPrime(gN-gPr[gI])) gWays.push(gPr[gI]); } drawG(); }
 function setG(v){ let n=Math.round(v)||4; if(n%2) n++; gN=Math.max(4,Math.min(100,n)); $("gN").value=gN; gReset(); }
 function drawG(){
-  const cv=$("cvG"), cw=cv.clientWidth||600, GG=0.9, sL=Math.min(34,(cw-24)/(gN+GG+DEP)), lineH=sL*(1.22+DEP);
+  const cv=$("cvG"), cw=cv.clientWidth||600, GG=0.9, sL=Math.min(30,(cw-24)/((gN+GG+1)*CO)), lineH=sL*((gN+GG+1)*SI+1.3);
   cv.style.height=Math.round(26+lineH+40+Math.max(1,gAll.length)*16+12)+"px";
   const {g,W,H,d}=fit(cv), pad=12*d, p=gDone?null:gPr[gI], q=p?gN-p:0;
   const cs=[]; for(let i=0;i<gN;i++){ const right=p&&i>=p; let col=GREY; if(p) col=right?(isPrime(q)?pcol(q):GREY):pcol(p); cs.push({x:i+(right?GG:0),y:0,z:0,col,mark:!!right&&!isPrime(q)}); }
   const {S}=scene(g,cs,{x:12*d,y:26*d,w:W-24*d,h:lineH*d},sL*d,d);
-  if(p){ g.font="700 "+(14*d)+"px "+DISP; g.textAlign="center"; g.fillStyle=INK; g.fillText(String(p),S(p/2,1,1.3)[0],22*d); g.fillText(String(q),S(p+GG+q/2,1,1.3)[0],22*d); g.textAlign="left"; }
+  if(p){ g.font="700 "+(14*d)+"px "+DISP; g.textAlign="center"; g.fillStyle=INK; const lp=S(p/2,0,1.4), lq=S(p+GG+q/2,0,1.4); g.fillText(String(p),lp[0],Math.max(16*d,lp[1]-4*d)); g.fillText(String(q),lq[0],Math.max(16*d,lq[1]-4*d)); g.textAlign="left"; }
   const y0=26*d, u=lineH*d;
   const yM=y0+u+28*d;
   if(p){ const ok=isPrime(q); say(g,W,d,ok?p+" + "+q+": begge er primtallslinjer ✓":p+" + "+q+": "+q+" er ikke et primtall ("+factor(q).join(" × ")+") ✗",yM,ok?OK:BAD,17); }
@@ -414,7 +369,7 @@ $("gNext").onclick=()=>{ if(gTimer) gStop(); gStep(); };
 $("gPlay").onclick=()=>{ if(gTimer){ gStop(); return; } if(gDone) gReset(); $("gPlay").textContent="Pause"; gTimer=setInterval(()=>{ gStep(); if(gDone) gStop(); },reduce?600:1000); };
 
 window.addEventListener("resize",()=>{ drawHero(); drawK(); drawG(); drawC(); });
-kReset(); resetS(); showW(); gReset();
+kReset(); resetS(); gReset();
 if(document.fonts&&document.fonts.ready) document.fonts.ready.then(()=>{ drawHero(); drawK(); drawG(); drawC(); });
 })();
 </script>

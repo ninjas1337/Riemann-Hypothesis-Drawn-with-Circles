@@ -59,7 +59,7 @@ Every rectangle of every factorisation (both sides at least 2) laid side by side
 
 👉 **https://ninjas1337.github.io/Riemann-Hypothesis-Drawn-with-Circles/primtallskurs.html**
 
-A four-station course in Norwegian for children and parents at the kitchen table, built on the unitbricks: 2 Kutt linja (cut a line into equal pieces; primes leave something over), 3 Silen (the sieve of Eratosthenes up to 100), 5 Primtallshjulene (remainder wheels for 2, 3, 5 and 7; a wheel at zero shows a factor, and 121 = 11 × 11 is the first number that fools them), and 7 To primtallslinjer (Goldbach's question, with Goldbach's comet). Each station has an activity with real blocks, an interactive panel, questions with answers and a short fact. The stations are numbered with primes.
+A three-station course in Norwegian for children and parents at the kitchen table, built on the unitbricks and drawn in the same isometric 3D style as the unitbricks page: 2 Kutt linja (cut a line into equal pieces; primes leave something over, and the pieces that work stack into a wall), 3 Silen (the sieve of Eratosthenes up to 100), and 5 To primtallslinjer (Goldbach's question, with Goldbach's comet). Each station has an activity with real blocks, an interactive panel, questions with answers and a short fact. The stations are numbered with primes.
 
 ## Numbers Built from Unitbricks
 
